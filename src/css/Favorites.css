@@ -1,0 +1,203 @@
+.favorites {
+  --favorites-bg: linear-gradient(180deg, #07111f 0%, #111827 52%, #060816 100%);
+  --favorites-panel: rgba(15, 23, 42, 0.82);
+  --favorites-border: rgba(148, 163, 184, 0.18);
+  --favorites-text: #f8fafc;
+  --favorites-soft: #cbd5e1;
+  --favorites-muted: #94a3b8;
+  --favorites-accent: #22c55e;
+  min-height: 100%;
+  padding: 2rem clamp(1rem, 3vw, 2rem) 3rem;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 24%),
+    var(--favorites-bg);
+  color: var(--favorites-text);
+  box-sizing: border-box;
+}
+
+.favorites-hero,
+.favorites-panel {
+  position: relative;
+  overflow: hidden;
+  max-width: 1240px;
+  margin: 0 auto;
+  border: 1px solid var(--favorites-border);
+  border-radius: 28px;
+  background: var(--favorites-panel);
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(16px);
+}
+
+.favorites-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+.favorites-hero::after,
+.favorites-panel::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+.favorites-kicker {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  color: #86efac;
+}
+
+.favorites-copy h1 {
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.favorites-description {
+  max-width: 54ch;
+  margin: 1.1rem 0 0;
+  color: var(--favorites-soft);
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+.favorites-summary {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+}
+
+.summary-card {
+  padding: 1.2rem;
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  border-radius: 20px;
+  background: rgba(2, 6, 23, 0.44);
+}
+
+.summary-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.summary-label {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--favorites-muted);
+  font-size: 0.94rem;
+}
+
+.favorites-panel {
+  padding: 2.25rem;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+}
+
+.favorites-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1rem;
+  min-height: 380px;
+  align-content: center;
+}
+
+.favorites-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22c55e 0%, #38bdf8 100%);
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  box-shadow: 0 22px 45px rgba(34, 197, 94, 0.22);
+}
+
+.favorites-empty h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+
+.favorites-empty p {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--favorites-muted);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.favorites-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.5rem;
+  padding: 0.95rem 1.35rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #22c55e 0%, #14b8a6 100%);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.favorites-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(34, 197, 94, 0.2);
+  filter: brightness(1.04);
+}
+
+@media (max-width: 900px) {
+  .favorites-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .favorites-copy h1 {
+    max-width: 100%;
+  }
+
+  .favorites-summary {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .favorites {
+    padding: 1rem 0.85rem 2rem;
+  }
+
+  .favorites-hero,
+  .favorites-panel {
+    border-radius: 22px;
+  }
+
+  .favorites-panel {
+    padding: 1.5rem;
+  }
+
+  .favorites-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  .favorites-empty {
+    min-height: 320px;
+  }
+}
